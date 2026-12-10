@@ -1,0 +1,26 @@
+{
+  "name": "tutor-crm-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "luxon": "3.7.2",
+    "@fullcalendar/core": "6.1.19",
+    "@fullcalendar/react": "6.1.19",
+    "@fullcalendar/daygrid": "6.1.19",
+    "@fullcalendar/timegrid": "6.1.19",
+    "@fullcalendar/interaction": "6.1.19",
+    "@fullcalendar/luxon3": "6.1.19"
+  },
+  "devDependencies": {
+    "vite": "7.3.6",
+    "@vitejs/plugin-react": "5.1.4"
+  }
+}
