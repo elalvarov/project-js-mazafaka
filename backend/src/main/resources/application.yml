@@ -1,0 +1,34 @@
+server:
+  servlet:
+    session:
+      timeout: 30m
+      persistent: false
+      cookie:
+        name: CRMSESSION
+        http-only: true
+        same-site: lax
+  tomcat:
+    max-http-form-post-size: 16KB
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${PORT:8080}
+spring:
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-store: true
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/tutor-crm;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+crm:
+  zone: ${CRM_ZONE:Asia/Krasnoyarsk}
+  auth-file: ${CRM_AUTH_FILE:./config/account.json}
+  origin: ${CRM_ORIGIN:http://127.0.0.1:${PORT:8080}}
+  demo: ${CRM_DEMO:false}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+data/
+app/*.jar
+.env
+*.log
+
+config/
+account.json
+*.tar.gz

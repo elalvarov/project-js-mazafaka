@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#155348"><title>Вход · Практика</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:#eef2ef;color:#172f27;font:16px/1.5 system-ui,sans-serif}
+main{width:min(100%,410px);background:white;border:1px solid #ccd8d0;border-radius:18px;padding:clamp(24px,6vw,40px);box-shadow:0 6px 26px #153e2e0d}
+.brand{color:#155348;font-weight:700;letter-spacing:.06em}h1{font-size:1.9rem;line-height:1.2;margin:1.6rem 0 .5rem}p{margin:0;color:#53665c}
+label{display:grid;gap:5px;margin-top:18px;font-weight:600}input,button{font:inherit;border-radius:8px;padding:.65rem .8rem;width:100%}input{border:1px solid #94aa9c}button{margin-top:24px;background:#155348;color:white;border:0;cursor:pointer;font-weight:650}
+:focus-visible{outline:3px solid #609e91;outline-offset:2px}.message{margin-top:16px;color:#842f20;background:#fff2ed;padding:10px;border-radius:7px}
+</style></head><body><main><div class="brand">Практика</div><h1>Вход в кабинет</h1><p>Войдите, чтобы открыть расписание и карточки учеников.</p><!--MESSAGE-->
+<form method="post" action="/login"><label>Логин<input name="username" autocomplete="username" maxlength="64" required autofocus></label>
+<label>Пароль<input type="password" name="password" autocomplete="current-password" maxlength="512" required></label><button type="submit">Войти</button></form></main></body></html>
