@@ -80,7 +80,8 @@ export function GroupDetail({lesson:l,busy,now,edit,complete,cancel,remove,payme
  <Field name="Домашнее задание"><textarea maxLength={4000} placeholder="По учебному плану" value={r.homework??""} onChange={e=>set(m.studentId,{homework:e.target.value})}/></Field></>}</>:<>
  <small>{label(m)}{!m.absent&&l.status!=="CANCELLED"&&` · Покрыто оплатами: ${rub.format(m.paidAmount)}`}</small>
  {m.givenHomework&&<small>ДЗ: {m.givenHomework}</small>}
- </>}
+ <div className="button-row"><button type="button" className="text-button" onClick={()=>openNotes(students.find(s=>s.id===m.studentId))}>ДЗ и заметки ученика</button>
+ {!m.absent&&l.status!=="CANCELLED"&&<button type="button" className="text-button" onClick={()=>payment(m)}>Записать оплату</button>}</div></>}
  </section>;})}
  {future&&planned&&<p className="input-hint">Проведение доступно после окончания занятия.</p>}</div>
  {l.status!=="COMPLETED"&&<div className="modal-actions group-actions">{!taking&&<><button type="button" className="text-button danger" disabled={busy} onClick={()=>window.confirm("Удалить занятие для всего состава?")&&remove(l)}>Удалить занятие</button>{planned&&<><button type="button" className="text-button danger" disabled={busy} onClick={()=>window.confirm("Отменить занятие для всего состава?")&&cancel(l)}>Отменить занятие</button><button type="button" className="secondary" onClick={()=>edit(l)}>Изменить</button></>}</>}

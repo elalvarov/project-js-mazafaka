@@ -8,6 +8,7 @@ import ruLocale from "@fullcalendar/core/locales/ru";
 import { DateTime } from "luxon";
 import { api } from "./api";
 import { calendarEvents, movePayload, TeamEditor, GroupForm, GroupDetail } from "./groups";
+import { ExportForm, googleLink } from "./calendarExport";
 import { frequency, RepeatFields, useRepeat } from "./repeat";
 import "./styles.css";
 
@@ -15,6 +16,9 @@ const nav = [
   ["calendar", "Календарь", "calendar"],
   ["students", "Ученики", "people"],
   ["groups", "Группы", "people"],
+  ["payments", "Оплаты", "wallet"],
+  ["plan", "Учебный план", "book"],
+  ["stats", "Статистика", "chart"],
 ];
 const money = (value) =>
   new Intl.NumberFormat("ru-RU", {
@@ -449,6 +453,7 @@ function App() {
                       <button className="text-button" onClick={()=>jumpToSlot("00:00:00")}>К началу суток</button>
                       <button className="text-button" onClick={()=>jumpToSlot("23:30:00")}>К концу суток</button>
                     </div>}
+                    <button className="text-button export-button" onClick={()=>setModal({type:"export"})}>Экспорт в Google</button>
                   </div>
                   <FullCalendar
                     datesSet={v=>{const r={from:dt(v.startStr).toISODate(),to:dt(v.endStr).minus({days:1}).toISODate(),viewType:v.view.type};setCalRange(prev=>prev?.from===r.from&&prev?.to===r.to&&prev?.viewType===r.viewType?prev:r);}}
@@ -923,6 +928,7 @@ function App() {
               {error}
             </div>
           )}
+          {modal.type==="export"&&<ExportForm events={events} students={students} range={calRange||{from:today,to:today}} zone={zone} namespace={config.calendarId}/>}
           {modal.type==="team"&&<TeamEditor students={students} team={modal.team} busy={busy} save={p=>mutate(()=>api(modal.team?`/teams/${modal.team.id}`:"/teams",modal.team?"PUT":"POST",p),"Состав группы сохранён")}/>}
           {modal.type==="passed"&&<form onSubmit={e=>{e.preventDefault();const passed=e.currentTarget.elements.note.value;mutate(()=>api(`/students/${modal.student.id}/passed`,"PUT",{passed}),"Заметка сохранена");}}><div className="modal-body"><Field label={modal.student.fullName}><textarea name="note" autoFocus rows={8} maxLength={100000} defaultValue={modal.student.passed}/></Field></div><div className="modal-actions"><button className="primary" disabled={busy}>Сохранить</button></div></form>}
           {modal.type==="edit-topic"&&<form onSubmit={e=>{e.preventDefault();const f=e.currentTarget.elements;const p={title:f.title.value,homework:f.hw.value};mutate(()=>api(`/students/${modal.student.id}/topics/${modal.topic.id}`,"PUT",p),"Тема сохранена");}}><div className="modal-body"><Field label="Тема"><input name="title" required maxLength={300} defaultValue={modal.topic.title}/></Field><Field label="ДЗ для темы"><textarea name="hw" maxLength={4000} defaultValue={modal.topic.homework}/></Field></div><div className="modal-actions"><button className="primary" disabled={busy}>Сохранить</button></div></form>}
@@ -1004,6 +1010,7 @@ function App() {
           )}
           {modal.type==="detail"&&selectedEvent?.seriesId!=null&&<div className="series-label"><strong>↻ {frequency(selectedEvent.repeatWeeks)} · Занятие № {selectedEvent.occurrenceNo}</strong>
             {selectedEvent.status==="PLANNED"&&<><p>Перенос, удаление и обычная отмена касаются только этой даты.</p><button type="button" className="text-button danger" disabled={busy} onClick={()=>stopSeries(selectedEvent)}>Отменить это и следующие занятия серии</button></>}</div>}
+          {modal.type==="detail"&&selectedEvent&&selectedEvent.status!=="CANCELLED"&&<div className="export-tools"><a className="text-button" href={googleLink(selectedEvent,zone)} target="_blank" rel="noreferrer">Добавить в Google Календарь ↗</a></div>}
           {modal.type === "detail" && (
             <Detail openNotes={student=>setModal({type:"plan-notes",student})}
               lesson={selectedEvent}
@@ -1750,6 +1757,17 @@ function LessonDetails({
             )}
           </div>
         )}
+        {state === "UNPAID" && (
+          <div>
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => payment(l)}
+            >
+              Записать оплату
+            </button>
+          </div>
+        )}
       </div>
       {unfinished && (
         <div className="modal-actions lesson-actions">
@@ -1855,6 +1873,12 @@ function PupilDetails({
         <div className="button-row">
           <button className="primary" onClick={() => newLesson(s)}>
             <Icon name="plus" /> Новое занятие
+          </button>
+          <button className="secondary" onClick={() => plan(s)}>
+            Учебный план
+          </button>
+          <button className="secondary" onClick={() => payment(s)}>
+            Записать оплату
           </button>
         </div>
         <h3>Архив занятий</h3>
