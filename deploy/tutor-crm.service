@@ -1,0 +1,29 @@
+[Unit]
+Description=Praktika Tutor CRM
+After=network.target
+
+[Service]
+Type=simple
+User=tutor-crm
+Group=tutor-crm
+StateDirectory=tutor-crm
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/tutor-crm
+EnvironmentFile=/etc/tutor-crm/server.env
+ExecStart=/usr/bin/java -Xms64m -Xmx384m -XX:+ExitOnOutOfMemoryError -jar /opt/tutor-crm/app/tutor-crm.jar
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=60
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
