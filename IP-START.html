@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru" xml:lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Практика — запуск по IP</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  :root{color-scheme:light}html{scroll-behavior:smooth}body{max-width:880px;margin:0 auto;padding:32px clamp(16px,4vw,52px) 60px;background:#fff;color:#20372e;font:16px/1.65 system-ui,sans-serif}h1{color:#164d40;line-height:1.16;letter-spacing:-.04em;font-size:clamp(2rem,5vw,3rem)}h2{margin-top:2.2em;padding-top:.35em;border-top:1px solid #d4e2da;line-height:1.3;font-size:1.45rem}p,li{overflow-wrap:anywhere}nav{background:#edf5ef;border-radius:12px;padding:12px 20px;margin:24px 0}nav>ul{padding-left:1em}a{color:#145c49}code{font: .9em ui-monospace,monospace;background:#eff5f1;border-radius:4px;padding:2px 4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#173a32;color:#f3f9f4;padding:14px 18px;border-radius:10px}pre code{background:transparent;color:inherit;padding:0}table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #d8e1da;overflow-wrap:anywhere}th{background:#edf5ef}li+li{margin-top:.35em}header h1{display:none}@media print{body{padding:0;font-size:11pt}nav{display:none}pre,table{break-inside:avoid}}
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#тест-crm-на-vps-по-ip-без-домена"
+id="toc-тест-crm-на-vps-по-ip-без-домена">Тест CRM на VPS по IP, без
+домена</a>
+<ul>
+<li><a href="#1-подготовьте-сервер" id="toc-1-подготовьте-сервер">1.
+Подготовьте сервер</a></li>
+<li><a href="#2-загрузите-архив-и-запустите-установку"
+id="toc-2-загрузите-архив-и-запустите-установку">2. Загрузите архив и
+запустите установку</a></li>
+<li><a href="#3-проверьте-подходит-ли-вам-crm"
+id="toc-3-проверьте-подходит-ли-вам-crm">3. Проверьте, подходит ли вам
+CRM</a></li>
+<li><a href="#если-сервер-уже-используется"
+id="toc-если-сервер-уже-используется">Если сервер уже
+используется</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="тест-crm-на-vps-по-ip-без-домена">Тест CRM на VPS по IP, без
+домена</h1>
+<p>В браузере открываете <strong>https://IP_ВАШЕГО_VPS/</strong>,
+вводите логин и пароль и попадаете в тот же календарь. Подходит и для
+телефона. Записи сохраняются в файле
+<code>/var/lib/tutor-crm/data/tutor-crm.mv.db</code> на VPS. Для обычной
+установки по IP не нужны ни DNS, ни отдельный сервер SQL, ни Caddy.
+Пример ниже — для <strong>Ubuntu Server 24.04 LTS с systemd и публичным
+IPv4</strong>.</p>
+<h2 id="1-подготовьте-сервер">1. Подготовьте сервер</h2>
+<p>В панели хостера посмотрите публичный <strong>IPv4</strong> VPS. В
+его сетевом экране разрешите входящие <strong>TCP 80 и 443</strong>,
+сохранив уже разрешённый SSH-порт. Через 443 вы открываете CRM, а через
+80 центр сертификации проверяет IP. Если на VPS активен UFW, добавьте в
+нём <code>sudo ufw allow 80/tcp</code> и
+<code>sudo ufw allow 443/tcp</code>. Если UFW не используется, включать
+его ради теста не нужно.</p>
+<h2 id="2-загрузите-архив-и-запустите-установку">2. Загрузите архив и
+запустите установку</h2>
+<p><strong>На своём компьютере</strong> скачайте
+<code>tutor-crm-vps.zip</code>. В PowerShell или терминале, из папки с
+архивом:</p>
+<pre class="sh"><code>scp tutor-crm-vps.zip ubuntu@IP_СЕРВЕРА:~/
+ssh ubuntu@IP_СЕРВЕРА</code></pre>
+<p>Замените <code>IP_СЕРВЕРА</code> числовым адресом из панели, а
+<code>ubuntu</code> — своим SSH-пользователем. Если SSH на нестандартном
+порту, для <code>scp</code> укажите <code>-P ПОРТ</code>, для
+<code>ssh</code> — <code>-p ПОРТ</code>.</p>
+<p><strong>На VPS</strong> (после подключения):</p>
+<pre class="sh"><code>sudo apt update &amp;&amp; sudo apt install -y unzip python3 iproute2
+mkdir -p ~/crm-ip-install
+unzip -o ~/tutor-crm-vps.zip -d ~/crm-ip-install
+cd ~/crm-ip-install/tutor-crm
+sudo bash deploy/install-ip.sh IP_СЕРВЕРА</code></pre>
+<p>Введите придуманные логин и пароль для CRM (пароль — 15–128 символов,
+ввод скрыт). Это отдельные реквизиты, не пароль от SSH. Если Certbot
+попросит адрес электронной почты и согласие с условиями выпуска
+сертификата, ответьте в терминале. Установщик сам поставит Java и
+Certbot, запросит сертификат на IP и добавит автозапуск. Дождитесь
+строки <strong>«Готово. На компьютере или телефоне откройте:
+…»</strong>.</p>
+<h2 id="3-проверьте-подходит-ли-вам-crm">3. Проверьте, подходит ли вам
+CRM</h2>
+<ol type="1">
+<li>Откройте выведенный <strong>https://…/</strong> в приватном окне.
+Начинайте адрес с <strong>https://</strong>: на обычном
+<code>http://</code> CRM не работает.</li>
+<li>Войдите. Если база новая, создайте двух учеников, добавьте групповое
+занятие и выберите повтор каждую неделю или раз в две недели. Обновите
+страницу: занятие должно остаться.</li>
+<li>Нажмите «Выйти» и снова откройте адрес. Должна появиться форма
+входа. Можно закрывать SSH: приложение останется работать на VPS.</li>
+</ol>
+<p>Для проверки извне без входа (подставьте IP):
+<code>curl -i https://IP_СЕРВЕРА/api/students</code> должен вернуть
+<strong>401</strong>, а <code>/login</code> — <strong>200</strong>. Не
+отключайте проверку сертификата. Для обновления, смены пароля, переноса
+старой папки <code>data</code>, резервной копии и восстановления см.
+соответствующие разделы <a href="VPS-GUIDE.html">большого
+руководства</a>. Его шаги про DNS и Caddy к этому режиму не
+относятся.</p>
+<h2 id="если-сервер-уже-используется">Если сервер уже используется</h2>
+<ul>
+<li><strong>Занят порт 443</strong> (например, VPN). Оставьте его
+работающему сервису. Разрешите <strong>8443/tcp</strong> вместо 443 и
+запустите
+<code>sudo bash deploy/install-ip.sh IP_СЕРВЕРА --port 8443</code>.
+Адрес будет <strong>https://IP_СЕРВЕРА:8443/</strong>. Порт 80 для
+проверки по-прежнему нужен.</li>
+<li><strong>Занят порт 80 веб-сервером.</strong> Если им управляете вы,
+можно использовать <code>--webroot /абсолютный/корень/сайта</code>.
+Сервер уже должен отдавать файлы из
+<code>/.well-known/acme-challenge/</code> по <strong>HTTP на числовом
+IP</strong> без входа. Можно совместить с <code>--port 8443</code>.
+Скрипт не меняет конфигурацию существующего сайта. Если 80 недоступен и
+вам нужна только личная проверка, используйте вариант ниже.</li>
+<li><strong>Уже установлена доменная сборка CRM.</strong> Установщик не
+перезаписывает её службу, учётную запись или базу. Для отдельной пробы
+подойдёт новый VPS или временная копия через SSH (ниже).</li>
+<li><strong>Сертификат не выдан.</strong> Проверьте IPv4, входящий TCP
+80 у хостера и в UFW, а также исходящий HTTPS с VPS. Исправив причину,
+повторите ту же команду с тем же IP и портом. Созданный логин останется.
+Если страница не открывается после выдачи сертификата, проверьте
+<code>sudo systemctl status tutor-crm</code> и
+<code>sudo journalctl -u tutor-crm -n 60 --no-pager</code>.</li>
+<li><strong>Автопродление.</strong> У IP-сертификата короткий срок;
+таймер Certbot проверяет возможность продления автоматически. Команды
+проверки: <code>systemctl list-timers 'snap.certbot.renew*'</code> и
+<code>sudo /snap/bin/certbot renew --cert-name tutor-crm-ip --dry-run</code>.
+Оставьте порт 80 доступным для дальнейших проверок. После успешной
+замены сертификата CRM кратко перезапускается, потребуется снова войти.
+Данные сохраняются.</li>
+</ul>
+<h3
+id="временная-личная-проверка-если-нельзя-открывать-веб-порты">Временная
+личная проверка, если нельзя открывать веб-порты</h3>
+<p>Этот вариант работает через уже имеющийся SSH. Он даёт доступ на
+вашем компьютере по адресу <code>http://127.0.0.1:18081/</code>, а не
+публичную ссылку на VPS. Выполняйте из <strong>новой отдельной папки
+распакованной CRM</strong>; её <code>data/</code> будет независима от
+действующей службы.</p>
+<p><strong>На VPS</strong> из этой папки (без sudo, кроме установки
+зависимостей):</p>
+<pre class="sh"><code>sudo apt install -y openjdk-17-jre-headless python3
+python3 deploy/account.py
+CRM_ORIGIN=http://127.0.0.1:18081 PORT=18081 SERVER_ADDRESS=127.0.0.1 sh run.sh</code></pre>
+<p><strong>На компьютере, во втором окне терминала:</strong></p>
+<pre class="sh"><code>ssh -o ExitOnForwardFailure=yes -N -L 127.0.0.1:18081:127.0.0.1:18081 ubuntu@IP_СЕРВЕРА</code></pre>
+<p>Держите оба окна открытыми. Перейдите на <strong><a
+href="http://127.0.0.1:18081/">http://127.0.0.1:18081/</a></strong>.
+Чтобы закончить личную проверку, нажмите Ctrl+C в обоих окнах. Файлы
+тестовой CRM останутся в распакованной папке на VPS.</p>
+<p>Справка: <a
+href="https://letsencrypt.org/2026/03/11/shorter-certs-certbot/">IP-сертификаты
+Let's Encrypt и поддержка Certbot</a>.</p>
+</body>
+</html>
